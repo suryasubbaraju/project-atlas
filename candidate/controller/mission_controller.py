@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "sdk" / "python"))
 from atlas_client import AtlasClient  # noqa: E402
 
-HOVER = 0.14     # height above pick/place point before going straight down
+HOVER = 0.09     # height above pick/place point before going straight down
 MARGINS = (0.015, 0.008, 0.003)  # obstacle clearance (m): try safest first
 LIMITS = [(-2.967, 2.967), (-1.745, 2.094), (-2.269, 2.094),
           (-3.142, 3.142), (-2.094, 2.094), (-3.142, 3.142)]
@@ -110,14 +110,14 @@ def go_to(bot, position, yaw):
             except RuntimeError:
                 continue
             for q in path[1:]:
-                need(bot.move_joints(q, {"speedScale": 0.8}), "move")
+                need(bot.move_joints(q, {"speedScale": 1.0}), "move")
             return
     raise RuntimeError(f"Cannot reach {position} safely")
 
 
 def straight(bot, position, yaw):
     need(bot.move_to_pose({"position": position, "yaw": yaw},
-                          {"mode": "linear", "speedScale": 0.5}), "linear move")
+                          {"mode": "linear", "speedScale": 1.0}), "linear move")
 
 
 def pick(bot, object_id, attempts=4):
